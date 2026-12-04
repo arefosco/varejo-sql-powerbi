@@ -99,7 +99,7 @@ make analises   # runs the 10 queries and saves results to docs/resultados/
 make exportar   # writes the star-schema CSVs to powerbi/dados/ (for Power BI)
 ```
 
-The database is at `localhost:5433`, database `varejo`, user and password `varejo` (local example credentials). To start over: `make recarregar`.
+The database is at `localhost:5433`, database `varejo`, user and password `varejo` (local example credentials; the port only accepts connections from the local machine, and the password can be changed with `POSTGRES_PASSWORD=... make subir`). To start over: `make recarregar`.
 
 **Tested on 2026-12-04** (macOS, Docker 29.6, PostgreSQL 16): load and modeling took about 20 seconds, and all tests and queries ran with no errors.
 

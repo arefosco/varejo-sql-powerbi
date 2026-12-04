@@ -159,7 +159,7 @@ make analises   # roda as 10 consultas e salva os resultados em docs/resultados/
 make exportar   # gera os CSVs do esquema estrela em powerbi/dados/ (para o Power BI)
 ```
 
-O banco fica em `localhost:5433`, banco `varejo`, usuário e senha `varejo` (credenciais locais de exemplo). Para recomeçar do zero: `make recarregar`.
+O banco fica em `localhost:5433`, banco `varejo`, usuário e senha `varejo` (credenciais locais de exemplo; a porta só aceita conexões do próprio computador, e a senha pode ser trocada com `POSTGRES_PASSWORD=... make subir`). Para recomeçar do zero: `make recarregar`.
 
 Conferência do % de entregas atrasadas citado acima:
 
