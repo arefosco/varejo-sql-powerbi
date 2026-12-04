@@ -1,0 +1,17 @@
+  recorte  |            grupo            |  qtd  | peso_frete_medio_pct | peso_frete_mediana_pct | pct_frete_acima_30pct | nota_media 
+-----------+-----------------------------+-------+----------------------+------------------------+-----------------------+------------
+ regiao    | Norte                       |  1829 |                 28.4 |                   26.3 |                  40.6 |       3.98
+ regiao    | Nordeste                    |  9273 |                 26.3 |                   23.9 |                  34.8 |       3.91
+ regiao    | Centro-Oeste                |  5707 |                 22.7 |                   20.1 |                  25.2 |       4.09
+ regiao    | Sul                         | 13946 |                 22.3 |                   20.0 |                  23.9 |       4.16
+ regiao    | Sudeste                     | 67150 |                 19.5 |                   17.1 |                  16.9 |       4.14
+ categoria | eletronicos                 |  2754 |                 35.9 |                   38.5 |                  64.4 |           
+ categoria | telefonia                   |  4518 |                 30.0 |                   30.2 |                  50.6 |           
+ categoria | utilidades_domesticas       |  6903 |                 25.2 |                   22.5 |                  29.7 |           
+ categoria | consoles_games              |  1117 |                 23.4 |                   21.2 |                  34.0 |           
+ categoria | moveis_decoracao            |  8229 |                 23.2 |                   21.3 |                  23.0 |           
+ categoria | ferramentas_jardim          |  4323 |                 23.1 |                   22.8 |                  19.0 |           
+ categoria | fashion_bolsas_e_acessorios |  2016 |                 23.0 |                   21.7 |                  26.4 |           
+ categoria | papelaria                   |  2505 |                 21.6 |                   18.4 |                  21.0 |           
+(13 rows)
+

@@ -1,0 +1,12 @@
+      recorte      |      grupo      | pedidos | pct_pedidos | ticket_medio | parcelas_medias 
+-------------------+-----------------+---------+-------------+--------------+-----------------
+ forma             | boleto          |   19479 |        19.9 |       144.65 |             1.0
+ forma             | credit_card     |   73891 |        75.5 |       166.59 |             3.6
+ forma             | debit_card      |    1512 |         1.5 |       140.29 |             1.0
+ forma             | voucher         |    3028 |         3.1 |       114.93 |             1.1
+ parcelas (cartão) | 1. à vista (1x) |   23675 |        32.0 |       100.80 |             1.0
+ parcelas (cartão) | 2. 2-3x         |   22344 |        30.2 |       135.26 |             2.5
+ parcelas (cartão) | 3. 4-6x         |   15922 |        21.5 |       182.12 |             4.8
+ parcelas (cartão) | 4. 7x ou mais   |   11950 |        16.2 |       334.81 |             9.0
+(8 rows)
+

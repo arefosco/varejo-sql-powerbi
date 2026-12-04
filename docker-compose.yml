@@ -1,0 +1,26 @@
+# PostgreSQL 16 com carga automática: na primeira subida, executa sql/init/*.sql em ordem
+# (staging -> limpeza -> esquema estrela). Credenciais locais de exemplo, não use em produção.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: varejo-postgres
+    environment:
+      POSTGRES_DB: varejo
+      POSTGRES_USER: varejo
+      POSTGRES_PASSWORD: varejo
+    ports:
+      - "5433:5432"   # 5433 no host para não conflitar com um PostgreSQL local
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./data/raw:/data/raw:ro
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+      - ./sql:/sql:ro
+      - ./tests:/tests:ro
+      - ./powerbi/dados:/export
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U varejo -d varejo"]
+      interval: 5s
+      retries: 60
+
+volumes:
+  pgdata:

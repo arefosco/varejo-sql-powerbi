@@ -1,0 +1,5 @@
+ clientes | clientes_que_voltaram | pct_clientes_que_voltaram | receita_total | pct_receita_de_recompra | mediana_dias_entre_compras | recompras_em_menos_de_1_dia 
+----------+-----------------------+---------------------------+---------------+-------------------------+----------------------------+-----------------------------
+    94707 |                  2875 |                      3.04 |   15683706.74 |                    2.98 |                         71 |                         962
+(1 row)
+

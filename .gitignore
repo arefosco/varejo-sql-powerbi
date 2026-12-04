@@ -1,0 +1,4 @@
+# Dataset bruto (baixado por scripts/baixar_dados.sh) e exportações para o Power BI
+data/raw/
+powerbi/dados/
+.DS_Store
