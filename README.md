@@ -210,4 +210,4 @@ PostgreSQL 16 · Docker Compose · SQL (CTEs, window functions, cohort) · Power
 
 ## Licença
 
-Código sob [licença MIT](LICENSE). Dados do Olist sob **CC BY-NC-SA 4.0**, não incluídos no repositório.
+Código sob [licença MIT](LICENSE). Dados do Olist sob **CC BY-NC-SA 4.0**, não incluídos no repositório (ver [DATA_LICENSE.md](DATA_LICENSE.md)).
