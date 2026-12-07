@@ -1,8 +1,8 @@
-# Varejo Olist: SQL, esquema estrela e Power BI
+# Varejo Olist: SQL, esquema estrela e Looker Studio
 
 🇧🇷 Português · [🇺🇸 English](README.en.md)
 
-Case de análise de dados de varejo com dados públicos de **~100 mil pedidos** de um marketplace brasileiro (Olist, 2016–2018): **PostgreSQL em Docker**, **esquema estrela**, **10 consultas analíticas** (CTEs, JOINs, window functions, cohort) e roteiro de **dashboard em Power BI** com medidas DAX.
+Case de análise de dados de varejo com dados públicos de **~100 mil pedidos** de um marketplace brasileiro (Olist, 2016–2018): **PostgreSQL em Docker**, **esquema estrela**, **10 consultas analíticas** (CTEs, JOINs, window functions, cohort) e **dashboard no Looker Studio** alimentado pelas tabelas agregadas geradas pelo SQL.
 
 ## Perguntas de negócio
 
@@ -47,19 +47,19 @@ Período analisado: **jan/2017 a ago/2018** (meses completos). Receita = produto
 2. **Criar um programa de recompra.** Com 3% de clientes recorrentes, quase toda a receita depende de aquisição. Uma ação pós-compra perto dos **60 a 70 dias** (antes da mediana de 71 dias para a segunda compra), focada nas categorias de reposição que lideram a receita (beleza e saúde, cama, mesa e banho), é a forma mais barata de crescer depois que a receita estabilizou em 2018.
 3. **Reduzir o peso do frete no Norte e Nordeste.** Com frete acima de 30% do pedido em 40,6% (Norte) e 34,8% (Nordeste) dos casos, vale testar frete subsidiado acima de um ticket mínimo e priorizar vendedores mais próximos dessas regiões, sobretudo em eletrônicos e telefonia.
 
-## Dashboard (Power BI)
+## Dashboard (Looker Studio)
 
-<!-- Prints do dashboard: adicionar em docs/img/ e referenciar aqui depois de montar o relatório. -->
-> 🖼️ **Espaço reservado para os prints do dashboard.** O roteiro completo (páginas, visuais, medidas DAX e tema) está em [`powerbi/README.md`](powerbi/README.md).
+O relatório é montado no Looker Studio a partir das **tabelas agregadas** que o SQL exporta (`make exportar` → `looker/dados/`, uma aba Planilha Google por tabela). O roteiro completo — páginas, fontes e visuais — está em [`looker/README.md`](looker/README.md).
 
-| Página | Pergunta |
-|---|---|
-| Visão geral | KPIs e evolução mensal |
-| Categorias e regiões | Curva ABC e receita por UF |
-| Entrega x satisfação | Nota por faixa de atraso |
-| Frete | Peso do frete por região |
-| Clientes e recompra | Cohort de recompra |
-| Vendedores | Ranking de atraso x nota |
+> 🖼️ **Link público do relatório e prints do dashboard:** serão adicionados aqui após a montagem (prints em `docs/img/`). Os números são os mesmos das consultas abaixo.
+
+| Página | Pergunta | Fonte |
+|---|---|---|
+| Visão geral | KPIs, evolução mensal e pagamentos | `kpis`, `mensal`, `pagamentos` |
+| Categorias e regiões | Curva ABC e receita por UF | `categorias`, `uf` |
+| Entrega × satisfação | Nota por faixa de atraso | `atraso_nota` |
+| Frete e regiões | Peso do frete por região | `frete_regiao` |
+| Clientes e vendedores | Cohort de recompra e concentração de atrasos | `cohort`, `vendedores_decil` |
 
 ## Dados e licença
 
@@ -122,6 +122,8 @@ erDiagram
     }
 ```
 
+![Esquema estrela](docs/img/00_esquema_estrela.png)
+
 - **Dois fatos com granularidades diferentes:** `fato_pedido` (1 linha por pedido: pagamento, nota, entrega) e `fato_item_pedido` (1 linha por item: categoria e vendedor). Isso evita somar o frete ou a nota do pedido várias vezes.
 - **Cliente = pessoa** (`customer_unique_id`): o Olist gera um `customer_id` por pedido, o que esconderia a recompra.
 - **Regras de limpeza**, documentadas em [`sql/init/02_modelo_estrela.sql`](sql/init/02_modelo_estrela.sql):
@@ -130,6 +132,22 @@ erDiagram
   - categorias sem nome ou sem tradução tratadas;
   - avaliações duplicadas por pedido: fica a mais recente;
   - métricas de entrega só para pedidos entregues.
+
+## Como foi feito (execução registrada)
+
+Prints da execução real, de 04/12/2026. Assim, dá para ver o processo sem subir o Docker.
+
+| Etapa | Print |
+|---|---|
+| **1. Ambiente:** PostgreSQL 16 sobe com `make recarregar`, acessível só em localhost | ![Docker](docs/img/01_docker_subir.png) |
+| **2. Carga automática:** os CSVs entram no staging (`COPY`) e viram o esquema estrela (`SELECT`), com as contagens esperadas | ![Carga](docs/img/02_carga_automatica.png) |
+| **3. Testes:** contagens, chaves únicas e integridade passam | ![Testes](docs/img/03_testes_carga.png) |
+| **4. Modelo:** linhas de cada dimensão e fato | ![Modelo](docs/img/04_modelo_estrela.png) |
+| **5. Atraso x nota:** a consulta que sustenta a principal conclusão | ![Atraso](docs/img/05_consulta_atraso_nota.png) |
+| **6. Vendedores:** concentração de atrasos por decil (`NTILE`) | ![Vendedores](docs/img/06_consulta_vendedores.png) |
+| **7. Cohort:** recompra em 90 e 180 dias por safra | ![Cohort](docs/img/07_consulta_cohort.png) |
+
+Os resultados completos das 10 consultas estão em [`docs/resultados/`](docs/resultados/).
 
 ## Consultas SQL
 
@@ -156,7 +174,7 @@ cd varejo-sql-powerbi
 make subir      # baixa o dataset (~120 MB) e sobe o PostgreSQL; a carga e a modelagem rodam sozinhas
 make testar     # valida contagens de linhas e chaves únicas
 make analises   # roda as 10 consultas e salva os resultados em docs/resultados/
-make exportar   # gera os CSVs do esquema estrela em powerbi/dados/ (para o Power BI)
+make exportar   # gera as tabelas agregadas em looker/dados/ (para o Google Sheets / Looker Studio)
 ```
 
 O banco fica em `localhost:5433`, banco `varejo`, usuário e senha `varejo` (credenciais locais de exemplo; a porta só aceita conexões do próprio computador, e a senha pode ser trocada com `POSTGRES_PASSWORD=... make subir`). Para recomeçar do zero: `make recarregar`.
@@ -189,15 +207,17 @@ WHERE atrasado IS NOT NULL AND data_key BETWEEN 20170101 AND 20180831;   -- 6.8
 │   ├── init/01_staging.sql         carga bruta (COPY) em TEXT
 │   ├── init/02_modelo_estrela.sql  limpeza + dimensões + fatos
 │   ├── analises/01..10_*.sql       consultas analíticas comentadas
-│   └── exportar_powerbi.sql        exportação do modelo em CSV
+│   └── exportar_looker.sql         exportação das tabelas agregadas do dashboard
 ├── tests/validar_carga.sql   testes de contagem e chaves únicas
-├── docs/resultados/          saída das consultas (base dos números deste README)
-└── powerbi/                  roteiro, medidas DAX e tema do dashboard
+├── docs/
+│   ├── resultados/           saída das consultas (base dos números deste README)
+│   └── img/                  prints da execução registrada
+└── looker/                   roteiro e fontes do dashboard no Looker Studio
 ```
 
 ## Stack
 
-PostgreSQL 16 · Docker Compose · SQL (CTEs, window functions, cohort) · Power BI (DAX) · Make · Bash
+PostgreSQL 16 · Docker Compose · SQL (CTEs, window functions, cohort) · Looker Studio (Google Sheets) · Make · Bash
 
 ## Limitações
 
@@ -206,7 +226,7 @@ PostgreSQL 16 · Docker Compose · SQL (CTEs, window functions, cohort) · Power
 - **A nota vem de quem respondeu a avaliação.** Pedidos sem nota (0,8%) ficam fora da análise de satisfação.
 - **Correlação, não causa:** a queda da nota com o atraso é forte e consistente, mas não controla outros fatores (produto, vendedor, região).
 - **Cancelamentos:** pedidos indisponíveis muitas vezes não têm itens, então o valor perdido está subestimado.
-- **Dashboard:** o `.pbix` não está no repositório; o painel é montado a partir do roteiro em `powerbi/`.
+- **Dashboard:** o relatório fica no Looker Studio, alimentado pelas tabelas agregadas de `looker/` (_planilha, não o banco direto_); pode ser refeito com `make exportar`. Como as fontes são agregadas, filtros cruzados entre gráficos são limitados.
 
 ## Licença
 

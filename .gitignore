@@ -1,4 +1,5 @@
-# Dataset bruto (baixado por scripts/baixar_dados.sh) e exportações para o Power BI
+# Dataset bruto (baixado por scripts/baixar_dados.sh) e tabelas agregadas do
+# dashboard (geradas por `make exportar`, em looker/dados/)
 data/raw/
-powerbi/dados/
+looker/dados/
 .DS_Store

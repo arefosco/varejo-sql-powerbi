@@ -6,7 +6,7 @@ dados:        ## baixa o dataset Olist para data/raw/
 	./scripts/baixar_dados.sh
 
 subir: dados  ## sobe o PostgreSQL; na primeira vez, carrega e modela os dados
-	@mkdir -p powerbi/dados
+	@mkdir -p looker/dados
 	docker compose up -d --wait
 
 testar:       ## valida contagens de linhas e chaves únicas após a carga
@@ -19,12 +19,12 @@ analises:     ## roda as consultas analíticas e salva os resultados em docs/res
 		$(PSQL) -f /sql/analises/$$n.sql > docs/resultados/$$n.txt || exit 1; \
 	done
 
-exportar:     ## exporta o esquema estrela em CSV para o Power BI (powerbi/dados/)
-	$(PSQL) -f /sql/exportar_powerbi.sql
+exportar:     ## exporta as tabelas agregadas do dashboard (looker/dados/) para o Google Sheets / Looker Studio
+	$(PSQL) -f /sql/exportar_looker.sql
 
 recarregar:   ## apaga o banco e carrega tudo de novo
 	docker compose down -v
-	@mkdir -p powerbi/dados
+	@mkdir -p looker/dados
 	docker compose up -d --wait
 
 derrubar:     ## para o container (mantém os dados)
