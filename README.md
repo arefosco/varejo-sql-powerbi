@@ -169,8 +169,8 @@ Os resultados completos das 10 consultas estão em [`docs/resultados/`](docs/res
 Requisitos: Docker (com Docker Compose), `make`, `curl` e `unzip`.
 
 ```bash
-git clone https://github.com/arefosco/varejo-sql-powerbi.git
-cd varejo-sql-powerbi
+git clone https://github.com/arefosco/varejo-sql-dashboard.git
+cd varejo-sql-dashboard
 make subir      # baixa o dataset (~120 MB) e sobe o PostgreSQL; a carga e a modelagem rodam sozinhas
 make testar     # valida contagens de linhas e chaves únicas
 make analises   # roda as 10 consultas e salva os resultados em docs/resultados/

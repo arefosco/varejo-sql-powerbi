@@ -108,8 +108,8 @@ Full results of the 10 queries are in [`docs/resultados/`](docs/resultados/).
 Requirements: Docker (with Docker Compose), `make`, `curl` and `unzip`.
 
 ```bash
-git clone https://github.com/arefosco/varejo-sql-powerbi.git
-cd varejo-sql-powerbi
+git clone https://github.com/arefosco/varejo-sql-dashboard.git
+cd varejo-sql-dashboard
 make subir      # downloads the dataset (~120 MB) and starts PostgreSQL; load and modeling run automatically
 make testar     # validates row counts and unique keys
 make analises   # runs the 10 queries and saves results to docs/resultados/
